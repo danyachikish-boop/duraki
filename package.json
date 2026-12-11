@@ -1,0 +1,18 @@
+{
+  "name": "cardhub-v11-render",
+  "version": "11.0.0",
+  "private": true,
+  "description": "CardHub multiplayer card games with Express and WebSocket",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "check": "node --check server.js && node --check public/app.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "ws": "^8.18.0"
+  }
+}

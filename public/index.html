@@ -1,0 +1,24 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#07533d"><link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="style.css"><title>CardHub</title></head><body>
+<header><b>♠ Card<span>Hub</span></b><small>ONLINE CARD CLUB</small><button id="openProfile" class="profile-nav"><span id="navAvatar">＋</span><span>Профиль</span></button></header><main>
+<section id="home"><div class="hero"><small>ТВОЙ КАРТОЧНЫЙ КЛУБ</small><h1>Собирай друзей.<br><i>Раздавай карты.</i></h1><p>Карточные партии с друзьями — на телефоне или компьютере.</p></div><div class="panel">
+<label>ТВОЁ ИМЯ<input id="name" maxlength="18" placeholder="Как тебя называть?"></label>
+<div class="games">
+<button class="pick active" data-game="durak">♠<b>Дурак</b><small>2 игрока</small></button>
+<button class="pick" data-game="uno">🟡<b>UNO</b><small>2–6 игроков</small></button>
+<button class="pick" data-game="twentyone">♣<b>21</b><small>2–6 игроков</small></button>
+</div>
+<button id="create" class="primary">Создать комнату →</button>
+<div class="join-by-code"><label for="roomCodeInput">ИЛИ ВВЕДИ КОД ДРУГА</label><div class="join-code-row"><input id="roomCodeInput" maxlength="6" autocomplete="off" autocapitalize="characters" placeholder="Например, A7K2PX"><button id="joinByCode" type="button">Войти →</button></div></div>
+<p class="hint">Комнаты друзей также появляются в общем лобби автоматически.</p></div><div class="public-lobby"><div class="lobby-heading"><div><small>ОБЩИЙ СПИСОК</small><h2>Открытые комнаты</h2></div><button id="refreshRooms" class="refresh">↻ Обновить</button></div><div id="roomlist" class="room-list"><div class="empty-rooms">Загружаем комнаты…</div></div></div></section>
+<section id="lobby" class="panel hidden"><small>КОМНАТА ОЖИДАНИЯ</small><h2 id="title">Комната</h2><div class="roomcode"><div><small>СТАТУС КОМНАТЫ</small><strong id="roomcode">Открыта</strong></div></div><div id="players"></div><button id="start" class="primary">Начать игру</button><button id="leave" class="plain">Выйти</button></section>
+<section id="game" class="game-screen hidden"><div class="game-topbar"><button id="back" class="icon-control" aria-label="Назад">‹</button><div><small id="kind">ДУРАК</small><h2 id="status">Твой ход</h2></div><button class="icon-control" aria-label="Настройки" onclick="document.getElementById('toast').textContent='Настройки скоро появятся';document.getElementById('toast').classList.add('show')">⚙</button></div><div id="table" class="table felt-table">Карточный стол</div><div id="hand" class="hand"></div><div id="actions"></div><p id="message">Ожидание</p></section></main><footer>CardHub · дружеские партии без ставок</footer><div id="profileModal" class="profile-modal hidden" role="dialog" aria-modal="true" aria-labelledby="profileTitle">
+ <div class="profile-card"><button id="closeProfile" class="profile-close" aria-label="Закрыть">×</button><small class="eyebrow">CARDHUB PLAYER</small><h2 id="profileTitle">Твой профиль</h2>
+ <div class="profile-editor"><button id="avatarPick" class="profile-avatar" aria-label="Изменить аватар"><img id="profileAvatar" alt="Аватар"><span>＋</span></button><div class="profile-fields"><label>НИКНЕЙМ<input id="profileName" maxlength="18" placeholder="Твой ник"></label><small>Нажми на аватар, чтобы загрузить изображение.</small></div></div>
+ <input id="avatarFile" type="file" accept="image/*" hidden>
+ <div class="profile-stats"><div><b id="statWins">0</b><small>Победы</small></div><div><b id="statLosses">0</b><small>Поражения</small></div><div><b id="statDraws">0</b><small>Ничьи</small></div></div>
+ <div class="profile-total"><span>Всего партий</span><b id="statTotal">0</b><span>Процент побед</span><b id="statRate">0%</b></div>
+ <button id="saveProfile" class="primary profile-save">Сохранить профиль</button>
+ </div></div>
+<div id="playerProfileModal" class="profile-modal hidden" role="dialog" aria-modal="true" aria-labelledby="playerProfileTitle"><div class="profile-card opponent-profile"><button id="closePlayerProfile" class="profile-close" aria-label="Закрыть">×</button><small class="eyebrow">CARDHUB PLAYER</small><div class="opponent-profile-head"><img id="opponentAvatar" alt="Аватар"><div><h2 id="playerProfileTitle">Игрок</h2><small>Профиль соперника</small></div></div><div class="profile-stats"><div><b id="opWins">0</b><small>Победы</small></div><div><b id="opLosses">0</b><small>Поражения</small></div><div><b id="opDraws">0</b><small>Ничьи</small></div></div><div class="profile-total"><span>Всего партий</span><b id="opTotal">0</b><span>Процент побед</span><b id="opRate">0%</b></div></div></div>
+<div id="toast"></div>
+<script src="config.js"></script><script src="app.js"></script></body></html>
