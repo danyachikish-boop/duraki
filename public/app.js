@@ -119,7 +119,7 @@ function cardHTML(c,idx,clickable=true){
  const label=c?.c?({red:"♥",yellow:"●",green:"♣",blue:"♦",wild:"✦"}[c.c]+" "+c.v):"";return `<button class="playing-card" ${clickable?`data-card="${idx}"`:"disabled"}>${safe(label)}</button>`
 }
 
-let socket=null, socketReady=null, seenActions=new Set(), guestSyncTimer=null;
+let socket=null, socketReady=null, seenActions=new Set(), guestSyncTimer=null, lobbyHeartbeat=null;
 const lobbyRooms={};
 function topic(){return room?.topic}
 function wsUrl(){return (location.protocol==="https:"?"wss://":"ws://")+location.host+"/ws"}
